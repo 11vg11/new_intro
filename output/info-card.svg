@@ -1,47 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg"
-     xmlns:xlink="http://www.w3.org/1999/xlink"
-     width="490" height="282"
-     viewBox="0 0 490 282">
-  <rect width="100%" height="100%" rx="8" fill="#0d1117"/>
-  <rect width="100%" height="100%" rx="8" fill="none" stroke="#30363d" stroke-width="1"/>
-  <text id="title" x="18" y="32" font-family="Courier New", Courier, monospace font-size="15" opacity="0"><tspan fill="#58a6ff" font-weight="bold">avivashishta</tspan><tspan fill="#8b949e">@</tspan><tspan fill="#e6edf3">github</tspan></text>
-  <text id="sep" x="18" y="52" font-family="Courier New", Courier, monospace font-size="13" opacity="0"><tspan fill="#3fb950">──────────────────────────</tspan></text>
-  <text id="row0" x="18" y="78" font-family="Courier New", Courier, monospace font-size="13" opacity="0"><tspan fill="#58a6ff" font-weight="bold">Now       </tspan><tspan fill="#8b949e">: </tspan><tspan fill="#e6edf3">Building developer tools &amp; open-source libs</tspan></text>
-  <text id="row1" x="18" y="100" font-family="Courier New", Courier, monospace font-size="13" opacity="0"><tspan fill="#58a6ff" font-weight="bold">Prev      </tspan><tspan fill="#8b949e">: </tspan><tspan fill="#e6edf3">Full-stack @ stealth startup · 2 yrs</tspan></text>
-  <text id="row2" x="18" y="122" font-family="Courier New", Courier, monospace font-size="13" opacity="0"><tspan fill="#58a6ff" font-weight="bold">Stack     </tspan><tspan fill="#8b949e">: </tspan><tspan fill="#3fb950">Python · TypeScript · Rust · Go</tspan></text>
-  <text id="row3" x="18" y="144" font-family="Courier New", Courier, monospace font-size="13" opacity="0"><tspan fill="#58a6ff" font-weight="bold">Editor    </tspan><tspan fill="#8b949e">: </tspan><tspan fill="#e6edf3">Neovim (btw)</tspan></text>
-  <text id="row4" x="18" y="166" font-family="Courier New", Courier, monospace font-size="13" opacity="0"><tspan fill="#58a6ff" font-weight="bold">OS        </tspan><tspan fill="#8b949e">: </tspan><tspan fill="#e6edf3">Arch Linux / macOS</tspan></text>
-  <text id="row5" x="18" y="188" font-family="Courier New", Courier, monospace font-size="13" opacity="0"><tspan fill="#58a6ff" font-weight="bold">Focus     </tspan><tspan fill="#8b949e">: </tspan><tspan fill="#ffa657">DX · performance · clean APIs</tspan></text>
-  <text id="row6" x="18" y="210" font-family="Courier New", Courier, monospace font-size="13" opacity="0"><tspan fill="#58a6ff" font-weight="bold">Learning  </tspan><tspan fill="#8b949e">: </tspan><tspan fill="#e6edf3">Zig · WebGPU · distributed systems</tspan></text>
-  <text id="row7" x="18" y="232" font-family="Courier New", Courier, monospace font-size="13" opacity="0"><tspan fill="#58a6ff" font-weight="bold">Contact   </tspan><tspan fill="#8b949e">: </tspan><tspan fill="#58a6ff">avivashishta.com · hi@avivashishta.com</tspan></text>
-  <animate xlink:href="#title" attributeName="opacity" from="0" to="1" begin="0.00s" dur="0.25s" fill="freeze"/>
-  <animate xlink:href="#title" attributeName="transform" from="translate(0,8)" to="translate(0,0)" begin="0.00s" dur="0.25s" fill="freeze"/>
-
-  <animate xlink:href="#sep" attributeName="opacity" from="0" to="1" begin="0.12s" dur="0.25s" fill="freeze"/>
-  <animate xlink:href="#sep" attributeName="transform" from="translate(0,8)" to="translate(0,0)" begin="0.12s" dur="0.25s" fill="freeze"/>
-
-  <animate xlink:href="#row0" attributeName="opacity" from="0" to="1" begin="0.24s" dur="0.25s" fill="freeze"/>
-  <animate xlink:href="#row0" attributeName="transform" from="translate(0,8)" to="translate(0,0)" begin="0.24s" dur="0.25s" fill="freeze"/>
-
-  <animate xlink:href="#row1" attributeName="opacity" from="0" to="1" begin="0.36s" dur="0.25s" fill="freeze"/>
-  <animate xlink:href="#row1" attributeName="transform" from="translate(0,8)" to="translate(0,0)" begin="0.36s" dur="0.25s" fill="freeze"/>
-
-  <animate xlink:href="#row2" attributeName="opacity" from="0" to="1" begin="0.48s" dur="0.25s" fill="freeze"/>
-  <animate xlink:href="#row2" attributeName="transform" from="translate(0,8)" to="translate(0,0)" begin="0.48s" dur="0.25s" fill="freeze"/>
-
-  <animate xlink:href="#row3" attributeName="opacity" from="0" to="1" begin="0.60s" dur="0.25s" fill="freeze"/>
-  <animate xlink:href="#row3" attributeName="transform" from="translate(0,8)" to="translate(0,0)" begin="0.60s" dur="0.25s" fill="freeze"/>
-
-  <animate xlink:href="#row4" attributeName="opacity" from="0" to="1" begin="0.72s" dur="0.25s" fill="freeze"/>
-  <animate xlink:href="#row4" attributeName="transform" from="translate(0,8)" to="translate(0,0)" begin="0.72s" dur="0.25s" fill="freeze"/>
-
-  <animate xlink:href="#row5" attributeName="opacity" from="0" to="1" begin="0.84s" dur="0.25s" fill="freeze"/>
-  <animate xlink:href="#row5" attributeName="transform" from="translate(0,8)" to="translate(0,0)" begin="0.84s" dur="0.25s" fill="freeze"/>
-
-  <animate xlink:href="#row6" attributeName="opacity" from="0" to="1" begin="0.96s" dur="0.25s" fill="freeze"/>
-  <animate xlink:href="#row6" attributeName="transform" from="translate(0,8)" to="translate(0,0)" begin="0.96s" dur="0.25s" fill="freeze"/>
-
-  <animate xlink:href="#row7" attributeName="opacity" from="0" to="1" begin="1.08s" dur="0.25s" fill="freeze"/>
-  <animate xlink:href="#row7" attributeName="transform" from="translate(0,8)" to="translate(0,0)" begin="1.08s" dur="0.25s" fill="freeze"/>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="461" viewBox="0 0 520 461" role="img" aria-label="11vg11 terminal info card">
+  <style>
+    text { font-family: 'JetBrains Mono','Fira Code','SFMono-Regular',Consolas,'Courier New',monospace; font-size: 13px; }
+    .l { opacity: 0; animation: in 0.3s ease-out forwards; }
+    @keyframes in { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+    .cur { animation: blink 1.05s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .l { animation: none; opacity: 1; } .cur { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#161b22"/><stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#00ff41" opacity="0.035"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="519" height="460" rx="10" fill="#010409" stroke="#1f6f3f"/>
+  <rect x="0.5" y="0.5" width="519" height="460" rx="10" fill="url(#scan)"/>
+  <path d="M0.5 30 V10.5 a10 10 0 0 1 10 -10 H509.5 a10 10 0 0 1 10 10 V30 Z" fill="url(#bar)"/>
+  <line x1="0.5" y1="30" x2="519.5" y2="30" stroke="#1f6f3f"/>
+  <circle cx="18" cy="15.0" r="5.5" fill="#ff5f56"/>
+  <circle cx="36" cy="15.0" r="5.5" fill="#ffbd2e"/>
+  <circle cx="54" cy="15.0" r="5.5" fill="#27c93f"/>
+  <text x="260.0" y="19.0" text-anchor="middle" fill="#7d8590" style="font-size:11px">root@gevorgyan: ~ — neofetch</text>
+  <text class="l" style="animation-delay:0.00s" x="22" y="56.0" xml:space="preserve"><tspan fill="#00ff41" font-weight="700">root@gevorgyan</tspan><tspan fill="#7d8590">:</tspan><tspan fill="#7dff9a">~</tspan><tspan fill="#7d8590"># </tspan><tspan fill="#e6edf3">neofetch --user 11vg11</tspan></text>
+  <text class="l" style="animation-delay:0.09s" x="22" y="77.0" xml:space="preserve"><tspan fill="#00ff41" font-weight="700">root</tspan><tspan fill="#7d8590">@</tspan><tspan fill="#e6edf3" font-weight="700">github/11vg11</tspan></text>
+  <text class="l" style="animation-delay:0.18s" x="22" y="98.0" xml:space="preserve"><tspan fill="#2ea043">──────────────────</tspan></text>
+  <text class="l" style="animation-delay:0.27s" x="22" y="119.0" xml:space="preserve"><tspan fill="#00ff41" font-weight="700">OS         </tspan><tspan fill="#e6edf3">Linux · macOS</tspan></text>
+  <text class="l" style="animation-delay:0.36s" x="22" y="140.0" xml:space="preserve"><tspan fill="#00ff41" font-weight="700">Host       </tspan><tspan fill="#e6edf3">Picsart Academy — Cybersecurity Track</tspan></text>
+  <text class="l" style="animation-delay:0.45s" x="22" y="161.0" xml:space="preserve"><tspan fill="#00ff41" font-weight="700">Uni        </tspan><tspan fill="#e6edf3">Sapienza University of Rome — Erasmus</tspan></text>
+  <text class="l" style="animation-delay:0.54s" x="22" y="182.0" xml:space="preserve"><tspan fill="#00ff41" font-weight="700">Focus      </tspan><tspan fill="#e6edf3">Secure infra · Linux · Automation</tspan></text>
+  <text class="l" style="animation-delay:0.63s" x="22" y="203.0" xml:space="preserve"><tspan fill="#00ff41" font-weight="700">Shell      </tspan><tspan fill="#e6edf3">bash · python · C · javascript</tspan></text>
+  <text class="l" style="animation-delay:0.72s" x="22" y="224.0" xml:space="preserve"><tspan fill="#00ff41" font-weight="700">Tooling    </tspan><tspan fill="#e6edf3">Docker · Terraform · Wireshark · Git</tspan></text>
+  <text class="l" style="animation-delay:0.81s" x="22" y="245.0" xml:space="preserve"><tspan fill="#00ff41" font-weight="700">Location   </tspan><tspan fill="#e6edf3">Yerevan, Armenia</tspan></text>
+  <text class="l" style="animation-delay:0.90s" x="22" y="287.0" xml:space="preserve"><tspan fill="#7d8590">// live telemetry · auto-updated daily</tspan></text>
+  <text class="l" style="animation-delay:0.99s" x="22" y="308.0" xml:space="preserve"><tspan fill="#ffb000" font-weight="700">Contribs   </tspan><tspan fill="#7dff9a">279 contributions</tspan></text>
+  <text class="l" style="animation-delay:1.08s" x="22" y="329.0" xml:space="preserve"><tspan fill="#ffb000" font-weight="700">Streak     </tspan><tspan fill="#7dff9a">1d current · 141d longest</tspan></text>
+  <text class="l" style="animation-delay:1.17s" x="22" y="350.0" xml:space="preserve"><tspan fill="#ffb000" font-weight="700">Peak       </tspan><tspan fill="#7dff9a">17 on 2026-11-03</tspan></text>
+  <text class="l" style="animation-delay:1.26s" x="22" y="371.0" xml:space="preserve"><tspan fill="#ffb000" font-weight="700">Active     </tspan><tspan fill="#7dff9a">147 days · busiest on Fri</tspan></text>
+  <g class="l" style="animation-delay:1.35s"><rect x="22" y="402.0" width="20" height="13" rx="2" fill="#0d1117"/><rect x="44" y="402.0" width="20" height="13" rx="2" fill="#ff5f56"/><rect x="66" y="402.0" width="20" height="13" rx="2" fill="#27c93f"/><rect x="88" y="402.0" width="20" height="13" rx="2" fill="#ffbd2e"/><rect x="110" y="402.0" width="20" height="13" rx="2" fill="#58a6ff"/><rect x="132" y="402.0" width="20" height="13" rx="2" fill="#bc8cff"/><rect x="154" y="402.0" width="20" height="13" rx="2" fill="#39c5cf"/><rect x="176" y="402.0" width="20" height="13" rx="2" fill="#e6edf3"/></g>
+  <text class="l" style="animation-delay:1.44s" x="22" y="434.0" xml:space="preserve"><tspan fill="#00ff41" font-weight="700">root@gevorgyan</tspan><tspan fill="#7d8590">:</tspan><tspan fill="#7dff9a">~</tspan><tspan fill="#7d8590"># </tspan><tspan fill="#e6edf3"></tspan></text>
+  <g class="l" style="animation-delay:1.44s"><rect class="cur" x="162.4" y="423.0" width="7.8" height="14" fill="#00ff41"/></g>
 </svg>

@@ -7,7 +7,7 @@ GitHub serves your public contribution calendar as HTML at:
 
 This script:
   1. Fetches that page with requests.
-  2. Parses each <td data-date="..."> cell with BeautifulSoup.
+  2. Parses each <td data-date="..."> cell and its <tool-tip> for the exact count.
   3. Derives stats: current streak, longest streak, best day, monthly totals.
   4. Writes data/contributions.json consumed by render_heatmap_svg.py.
 
@@ -15,15 +15,16 @@ Usage:
     python scripts/fetch_contributions.py
 
 Env:
-    GITHUB_USER  — GitHub username (default: avivashishta)
+    GITHUB_USER  — GitHub username (default: 11vg11)
 """
 
 import json
-import os
+import re
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import Optional
 
 try:
     from .config import DATA_DIR, get_github_user
@@ -53,36 +54,60 @@ HEADERS   = {
 TIMEOUT   = 20   # seconds
 
 
+_TOOLTIP_COUNT = re.compile(r"^\s*(\d[\d,]*|No)\s+contributions?", re.IGNORECASE)
+_LEVEL_GUESS = [0, 1, 3, 6, 10]
+
+
+def tooltip_to_count(text: str) -> Optional[int]:
+    """'3 contributions on May 1st.' -> 3, 'No contributions on …' -> 0."""
+    match = _TOOLTIP_COUNT.match(text or "")
+    if not match:
+        return None
+    raw = match.group(1)
+    return 0 if raw.lower() == "no" else int(raw.replace(",", ""))
+
+
+def level_to_count(raw_level: Optional[str]) -> int:
+    """Last-resort estimate when GitHub gives only the colour level."""
+    try:
+        level = int(raw_level or 0)
+    except ValueError:
+        level = 0
+    return _LEVEL_GUESS[level] if 0 <= level < len(_LEVEL_GUESS) else 0
+
+
 class ContributionHTMLParser(HTMLParser):
+    """Stdlib fallback parser: collects day cells and their <tool-tip> labels."""
+
     def __init__(self):
         super().__init__()
-        self.days: dict[str, int] = {}
+        self.cells: list[dict] = []          # {date, id, level, label}
+        self.tooltips: dict[str, str] = {}   # td id -> tooltip text
+        self._tooltip_for: Optional[str] = None
+        self._tooltip_buf: list[str] = []
 
     def handle_starttag(self, tag, attrs):
-        if tag.lower() != "td":
-            return
         attr_dict = dict(attrs)
-        date_str = attr_dict.get("data-date")
-        if not date_str:
-            return
+        tag = tag.lower()
+        if tag == "td" and attr_dict.get("data-date"):
+            self.cells.append({
+                "date": attr_dict["data-date"],
+                "id": attr_dict.get("id"),
+                "level": attr_dict.get("data-level"),
+                "label": attr_dict.get("aria-label"),
+            })
+        elif tag == "tool-tip" and attr_dict.get("for"):
+            self._tooltip_for = attr_dict["for"]
+            self._tooltip_buf = []
 
-        count = None
-        tooltip = (attr_dict.get("aria-label") or "").strip()
-        if tooltip:
-            try:
-                count = int(tooltip.split(" contribution")[0].split()[-1])
-            except (ValueError, IndexError):
-                count = None
+    def handle_data(self, data):
+        if self._tooltip_for is not None:
+            self._tooltip_buf.append(data)
 
-        if count is None:
-            raw_level = attr_dict.get("data-level") or "0"
-            try:
-                level = int(raw_level)
-            except ValueError:
-                level = 0
-            count = [0, 1, 3, 6, 10][level] if 0 <= level < len([0, 1, 3, 6, 10]) else 0
-
-        self.days[date_str] = count
+    def handle_endtag(self, tag):
+        if tag.lower() == "tool-tip" and self._tooltip_for is not None:
+            self.tooltips[self._tooltip_for] = "".join(self._tooltip_buf).strip()
+            self._tooltip_for = None
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -103,84 +128,106 @@ def fetch_html() -> str:
         raise RuntimeError(f"Unable to fetch contribution data for {USERNAME}: {exc}") from exc
 
 
+def _resolve(cells: list[dict], tooltips: dict[str, str]) -> tuple[dict[str, int], int]:
+    """Turn raw cells into {date: count}. Returns (days, n_estimated)."""
+    days: dict[str, int] = {}
+    estimated = 0
+    for cell in cells:
+        count = None
+        if cell.get("id") and cell["id"] in tooltips:
+            count = tooltip_to_count(tooltips[cell["id"]])
+        if count is None and cell.get("label"):
+            count = tooltip_to_count(cell["label"])
+        if count is None:
+            count = level_to_count(cell.get("level"))
+            estimated += 1
+        days[cell["date"]] = count
+    return days, estimated
+
+
 def parse_days(html: str) -> dict[str, int]:
-    """Return {date_str: count} for every <td> with a data-date attribute."""
+    """Return {date_str: count} using GitHub's exact tooltip counts when present."""
     if BeautifulSoup is not None:
         soup = BeautifulSoup(html, "html.parser")
-        days: dict[str, int] = {}
+        tooltips = {
+            tip.get("for"): tip.get_text(strip=True)
+            for tip in soup.find_all("tool-tip")
+            if tip.get("for")
+        }
+        cells = [
+            {
+                "date": td.get("data-date"),
+                "id": td.get("id"),
+                "level": td.get("data-level"),
+                "label": td.get("aria-label"),
+            }
+            for td in soup.find_all("td", attrs={"data-date": True})
+        ]
+    else:
+        parser = ContributionHTMLParser()
+        parser.feed(html)
+        cells, tooltips = parser.cells, parser.tooltips
 
-        for td in soup.find_all("td", attrs={"data-date": True}):
-            date_str = td.get("data-date")
-            if not date_str:
-                continue
-
-            count = None
-            tooltip = (td.get("aria-label") or "").strip()
-            if tooltip:
-                try:
-                    count = int(tooltip.split(" contribution")[0].split()[-1])
-                except (ValueError, IndexError):
-                    count = None
-
-            if count is None:
-                raw_level = td.get("data-level") or "0"
-                try:
-                    level = int(raw_level)
-                except ValueError:
-                    level = 0
-                count = [0, 1, 3, 6, 10][level] if 0 <= level < len([0, 1, 3, 6, 10]) else 0
-
-            days[date_str] = count
-
-        return days
-
-    parser = ContributionHTMLParser()
-    parser.feed(html)
-    return parser.days
+    days, estimated = _resolve(cells, tooltips)
+    if estimated:
+        print(f"[fetch_contributions] WARNING: {estimated} day(s) had no exact count; "
+              "estimated from colour level.")
+    return days
 
 
-def compute_stats(days: dict[str, int]) -> dict:
+def compute_stats(days: dict[str, int], today: Optional[date] = None) -> dict:
     if not days:
         return {}
 
+    today = today or date.today()
     sorted_dates = sorted(days.keys())
     total        = sum(days.values())
-    best_day     = max(days, key=days.__getitem__)
+    best_day     = max(sorted_dates, key=days.__getitem__)
+    active_days  = sum(1 for c in days.values() if c > 0)
 
-    # ── Streaks ───────────────────────────────────────────────────────────────
-    current_streak = longest_streak = streak = 0
-    today_str = date.today().isoformat()
+    # ── Current streak ────────────────────────────────────────────────────────
+    # Today still counts as "in progress": if it has no contributions yet, the
+    # streak is measured up to yesterday (same rule GitHub streak cards use).
+    check = today
+    if days.get(check.isoformat(), 0) == 0:
+        check -= timedelta(days=1)
+    current_streak = 0
+    while days.get(check.isoformat(), 0) > 0:
+        current_streak += 1
+        check -= timedelta(days=1)
 
-    # Walk backwards from today for current streak
-    check = date.today()
-    while True:
-        s = check.isoformat()
-        if days.get(s, 0) > 0:
-            current_streak += 1
-            check -= timedelta(days=1)
-        else:
-            break
-
-    # Walk all dates for longest streak
+    # ── Longest streak (consecutive calendar days, not consecutive keys) ──────
+    longest_streak = streak = 0
+    prev: Optional[date] = None
     for ds in sorted_dates:
+        d = date.fromisoformat(ds)
         if days[ds] > 0:
-            streak += 1
+            streak = streak + 1 if prev is not None and (d - prev).days == 1 and days[prev.isoformat()] > 0 else 1
             longest_streak = max(longest_streak, streak)
         else:
             streak = 0
+        prev = d
 
-    # ── Monthly totals ────────────────────────────────────────────────────────
+    # ── Monthly + weekday totals ──────────────────────────────────────────────
     monthly: dict[str, int] = {}
+    weekday = [0] * 7   # Mon..Sun
     for ds, cnt in days.items():
-        month_key = ds[:7]   # "YYYY-MM"
-        monthly[month_key] = monthly.get(month_key, 0) + cnt
+        monthly[ds[:7]] = monthly.get(ds[:7], 0) + cnt
+        weekday[date.fromisoformat(ds).weekday()] += cnt
+
+    names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    busiest = max(range(7), key=weekday.__getitem__)
 
     return {
         "total": total,
+        "active_days": active_days,
+        "avg_per_active_day": round(total / active_days, 2) if active_days else 0,
         "best_day": {"date": best_day, "count": days[best_day]},
         "current_streak": current_streak,
         "longest_streak": longest_streak,
         "monthly": monthly,
+        "weekday": dict(zip(names, weekday)),
+        "busiest_weekday": names[busiest] if total else None,
     }
 
 
@@ -202,7 +249,7 @@ def main() -> None:
 
     stats = compute_stats(days)
     out = {
-        "generated_at": datetime.utcnow().isoformat() + "Z",
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "username": USERNAME,
         "days": days,
         "stats": stats,

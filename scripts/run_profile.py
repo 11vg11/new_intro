@@ -117,6 +117,9 @@ def build_plan(args, *, prepared_photo_exists: bool = False, root_dir: Optional[
     if not args.skip_info:
         steps.append(("generate info card", [python, str(scripts_dir / "make_info_card.py")]))
 
+    if not getattr(args, "skip_readme", False):
+        steps.append(("refresh README recent operations", [python, str(scripts_dir / "update_readme.py")]))
+
     if not args.skip_ascii:
         photo = find_photo(args, photos_dir=photos_dir)
         if photo is not None:
@@ -153,6 +156,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--skip-heatmap", action="store_true", help="Skip contribution data and heatmap generation")
     parser.add_argument("--skip-info", action="store_true", help="Skip the info-card generation")
     parser.add_argument("--skip-ascii", action="store_true", help="Skip the ASCII portrait generation")
+    parser.add_argument("--skip-readme", action="store_true", help="Skip refreshing the README's recent-operations block")
     return parser.parse_args()
 
 

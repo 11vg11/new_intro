@@ -10,8 +10,9 @@ DATA_DIR = ROOT / "data"
 PHOTOS_DIR = ROOT / "photos"
 OUTPUT_DIR = ROOT / "output"
 
-DEFAULT_GITHUB_USER = "avivashishta"
-DEFAULT_HANDLE = "avivashishta"
+DEFAULT_GITHUB_USER = "11vg11"
+DEFAULT_HANDLE = "root"
+DEFAULT_HOST = "gevorgyan"
 DEFAULT_PHOTO_CANDIDATES = [
     "avatar.jpg",
     "avatar.jpeg",
@@ -44,20 +45,32 @@ def get_github_user() -> str:
     return os.environ.get("GITHUB_USER", DEFAULT_GITHUB_USER)
 
 
-def get_info_card_rows() -> list[tuple[str, str, str, str]]:
-    accent = "#58a6ff"
-    green = "#3fb950"
-    white = "#e6edf3"
-    orange = "#ffa657"
-    dim = "#8b949e"
+# ── Shared "matrix" theme used by every generated SVG ────────────────────────
+THEME = {
+    "bg": "#0d1117",
+    "panel": "#010409",
+    "border": "#1f6f3f",
+    "green": "#00ff41",
+    "green_soft": "#39ff14",
+    "green_dim": "#2ea043",
+    "mint": "#7dff9a",
+    "white": "#e6edf3",
+    "dim": "#7d8590",
+    "amber": "#ffb000",
+    "red": "#ff5f56",
+    "yellow": "#ffbd2e",
+    "traffic_green": "#27c93f",
+}
 
+
+def get_info_card_rows() -> list[tuple[str, str]]:
+    """(key, value) rows for the neofetch-style card. Edit to personalise."""
     return [
-        (accent, "Now", white, "Building developer tools & open-source libs"),
-        (accent, "Prev", white, "Full-stack @ stealth startup · 2 yrs"),
-        (accent, "Stack", green, "Python · TypeScript · Rust · Go"),
-        (accent, "Editor", white, "Neovim (btw)"),
-        (accent, "OS", white, "Arch Linux / macOS"),
-        (accent, "Focus", orange, "DX · performance · clean APIs"),
-        (accent, "Learning", white, "Zig · WebGPU · distributed systems"),
-        (accent, "Contact", accent, "avivashishta.com · hi@avivashishta.com"),
+        ("OS", "Linux · macOS"),
+        ("Host", "Picsart Academy — Cybersecurity Track"),
+        ("Uni", "Sapienza University of Rome — Erasmus"),
+        ("Focus", "Secure infra · Linux · Automation"),
+        ("Shell", "bash · python · C · javascript"),
+        ("Tooling", "Docker · Terraform · Wireshark · Git"),
+        ("Location", "Yerevan, Armenia"),
     ]

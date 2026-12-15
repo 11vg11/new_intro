@@ -112,11 +112,17 @@ long_term_objective:
 
 ### Systems and Security
 
-![Linux](https://img.shields.io/badge/LINUX-000000?style=for-the-badge&logo=linux&logoColor=00ff41)
 ![Wireshark](https://img.shields.io/badge/WIRESHARK-000000?style=for-the-badge&logo=wireshark&logoColor=00ff41)
 ![Docker](https://img.shields.io/badge/DOCKER-000000?style=for-the-badge&logo=docker&logoColor=00ff41)
 ![Git](https://img.shields.io/badge/GIT-000000?style=for-the-badge&logo=git&logoColor=00ff41)
 ![GitHub](https://img.shields.io/badge/GITHUB-000000?style=for-the-badge&logo=github&logoColor=00ff41)
+
+### DevOps and Cloud
+
+![Kubernetes](https://img.shields.io/badge/KUBERNETES-000000?style=for-the-badge&logo=kubernetes&logoColor=00ff41)
+![Terraform](https://img.shields.io/badge/TERRAFORM-000000?style=for-the-badge&logo=terraform&logoColor=00ff41)
+![AWS](https://img.shields.io/badge/AWS-000000?style=for-the-badge&logo=amazonwebservices&logoColor=00ff41)
+![GitHub Actions](https://img.shields.io/badge/GITHUB_ACTIONS-000000?style=for-the-badge&logo=githubactions&logoColor=00ff41)
 
 ### Areas of Interest
 
@@ -149,9 +155,32 @@ WEB SECURITY             ███████████░░░░░░░�
 
 | Operation | Mission Brief | Technology |
 |:---|:---|:---:|
-| **[PROJECT_01](https://github.com/11vg11)** | Add a description of your strongest cybersecurity or networking project. | `C` `NETWORKING` |
-| **[PROJECT_02](https://github.com/11vg11)** | Add a Python security tool, automation script, or vulnerability-analysis project. | `PYTHON` `SECURITY` |
-| **[PROJECT_03](https://github.com/11vg11)** | Add a web, backend, or secure-development project. | `JAVASCRIPT` `WEB` |
+| **[CRONOS-WEB-SCANNER](https://github.com/11vg11/Cronos-Web-Scanner)** | Web application security scanner for authorized assessments. | `PYTHON` `WEB SEC` |
+| **[SHADOWHIDE](https://github.com/11vg11/CyberSecurity_Picsart_Academy)** | Steganography and image-inspection toolkit, built on the Picsart Academy cybersecurity track. | `PYTHON` `FORENSICS` |
+| **[DEVOPS-LAB](https://github.com/11vg11/DevOps_Internship_Picsart)** | Hands-on lab: Docker, Linux, SSH, CI/CD, Kubernetes, AWS and Terraform. | `HCL` `IAC` `CLOUD` |
+| **[EMOTION-RECOGNITION](https://github.com/11vg11/Deep-Learning-Based-Facial-Emotion-Recognition-System)** | Deep-learning facial emotion recognition, AI diploma project. | `PYTHON` `DEEP LEARNING` |
+
+</div>
+
+---
+
+## `> tail -n 5 /var/log/recent_operations.log`
+
+<div align="center">
+
+<!-- RECENT_REPOS:START -->
+
+| Repository | Brief | Lang | Last push |
+|:---|:---|:---:|:---:|
+| **[kindred-coffee](https://github.com/11vg11/kindred-coffee)** | — | `TYPESCRIPT` | `1mo ago` |
+| **[devops-practice](https://github.com/11vg11/devops-practice)** | — | `JAVASCRIPT` | `1mo ago` |
+| **[CyberSecurity_Picsart_Academy](https://github.com/11vg11/CyberSecurity_Picsart_Academy)** | ShadowHide steganography and image inspection toolkit | `PYTHON` | `1mo ago` |
+| **[DevOps_Internship_Picsart](https://github.com/11vg11/DevOps_Internship_Picsart)** | Hands-on DevOps lab covering Docker, Linux, SSH, CI/CD, Kubernetes, AWS, Terr… | `HCL` | `1mo ago` |
+| **[Cronos-Web-Scanner](https://github.com/11vg11/Cronos-Web-Scanner)** | Cronos authorized web application security scanner | `PYTHON` | `1mo ago` |
+
+<!-- RECENT_REPOS:END -->
+
+<sub>Auto-updated daily by a GitHub Action.</sub>
 
 </div>
 
@@ -161,11 +190,11 @@ WEB SECURITY             ███████████░░░░░░░�
 
 <div align="center">
 
-<img src="./output/contrib-heatmap.svg" width="860" alt="Contribution heatmap" />
+<img src="./output/contrib-heatmap.svg" width="100%" alt="Contribution heatmap for the last year" />
 
 <br/><br/>
 
-<img src="./output/info-card.svg" width="520" alt="Info card" />
+<img src="./output/info-card.svg" width="520" alt="neofetch-style info card with live GitHub stats" />
 
 <br/><br/>
 
