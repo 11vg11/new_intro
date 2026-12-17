@@ -172,7 +172,7 @@ WEB SECURITY             ███████████░░░░░░░�
 
 | Repository | Brief | Lang | Last push |
 |:---|:---|:---:|:---:|
-| **[Cronos-Web-Scanner](https://github.com/11vg11/Cronos-Web-Scanner)** | Cronos authorized web application security scanner | `PYTHON` | `1d ago` |
+| **[Cronos-Web-Scanner](https://github.com/11vg11/Cronos-Web-Scanner)** | Cronos authorized web application security scanner | `PYTHON` | `2d ago` |
 | **[kindred-coffee](https://github.com/11vg11/kindred-coffee)** | — | `TYPESCRIPT` | `1mo ago` |
 | **[devops-practice](https://github.com/11vg11/devops-practice)** | — | `JAVASCRIPT` | `1mo ago` |
 | **[CyberSecurity_Picsart_Academy](https://github.com/11vg11/CyberSecurity_Picsart_Academy)** | ShadowHide steganography and image inspection toolkit | `PYTHON` | `1mo ago` |
