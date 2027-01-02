@@ -172,9 +172,9 @@ WEB SECURITY             ███████████░░░░░░░�
 
 | Repository | Brief | Lang | Last push |
 |:---|:---|:---:|:---:|
-| **[matrix-ios-security-toolkit](https://github.com/11vg11/matrix-ios-security-toolkit)** | On-device iOS security & network toolkit — port & service scanning, web app c… | `SWIFT` | `19h ago` |
-| **[DevOps-Platform-Engineer](https://github.com/11vg11/DevOps-Platform-Engineer)** | Amazon EKS on 2 Spot nodes, built with Terraform: app via helm_release, Prome… | `HCL` | `10d ago` |
-| **[Cronos-Web-Scanner](https://github.com/11vg11/Cronos-Web-Scanner)** | Cronos authorized web application security scanner | `PYTHON` | `17d ago` |
+| **[matrix-ios-security-toolkit](https://github.com/11vg11/matrix-ios-security-toolkit)** | On-device iOS security & network toolkit — port & service scanning, web app c… | `SWIFT` | `1d ago` |
+| **[DevOps-Platform-Engineer](https://github.com/11vg11/DevOps-Platform-Engineer)** | Amazon EKS on 2 Spot nodes, built with Terraform: app via helm_release, Prome… | `HCL` | `11d ago` |
+| **[Cronos-Web-Scanner](https://github.com/11vg11/Cronos-Web-Scanner)** | Cronos authorized web application security scanner | `PYTHON` | `18d ago` |
 | **[kindred-coffee](https://github.com/11vg11/kindred-coffee)** | — | `TYPESCRIPT` | `1mo ago` |
 | **[devops-practice](https://github.com/11vg11/devops-practice)** | — | `JAVASCRIPT` | `1mo ago` |
 

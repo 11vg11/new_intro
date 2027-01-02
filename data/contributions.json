@@ -369,18 +369,19 @@
     "2026-12-29": 1,
     "2026-12-30": 2,
     "2026-12-31": 5,
-    "2027-01-01": 0
+    "2027-01-01": 1,
+    "2027-01-02": 0
   },
-  "generated_at": "2027-01-01T14:59:56Z",
+  "generated_at": "2027-01-02T13:47:36Z",
   "stats": {
-    "active_days": 163,
-    "avg_per_active_day": 2.27,
+    "active_days": 164,
+    "avg_per_active_day": 2.26,
     "best_day": {
       "count": 28,
       "date": "2026-12-24"
     },
     "busiest_weekday": "Thu",
-    "current_streak": 17,
+    "current_streak": 18,
     "longest_streak": 141,
     "monthly": {
       "2025-12": 0,
@@ -396,11 +397,11 @@
       "2026-10": 35,
       "2026-11": 71,
       "2026-12": 149,
-      "2027-01": 0
+      "2027-01": 1
     },
-    "total": 370,
+    "total": 371,
     "weekday": {
-      "Fri": 67,
+      "Fri": 68,
       "Mon": 69,
       "Sat": 35,
       "Sun": 43,
